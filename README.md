@@ -2,7 +2,7 @@
 
 **Figma file:** https://www.figma.com/design/WVCuyziBZKuWrxW6udTj3A
 
-**Live demo:** _GitHub Pages URL — coming soon_
+**Live demo:** https://digitalvanhess.github.io/studyflow-figma-mcp/
 
 An experiment in how the structure of a Figma file affects AI-generated code. The same mobile screen was designed twice, then turned into static HTML + CSS by Claude Code through the Figma MCP server:
 
