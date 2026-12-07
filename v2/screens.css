@@ -1,0 +1,236 @@
+/* StudyFlow v2 — screen layout (non-component frames from the v2 Screens page).
+   Class names follow Figma layer names. Only tokens from tokens.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Browser backdrop: device centered on desktop */
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--color-bg-subtle);
+  font-family: var(--font-family-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Screen frame (Today / Add task / Calendar): 390 × 844, vertical auto layout */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 390px;
+  height: 844px;
+  overflow: hidden;
+  background: var(--color-bg-canvas);
+}
+
+@media (max-width: 390px) {
+  .page {
+    display: block;
+  }
+  .screen {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+  }
+}
+
+/* Body — Fill × Fill, gap 24, padding 56 / 24 / 24 / 24.
+   Top padding 56 is not bound to a variable in Figma: 24 + 24 + 8. */
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-24);
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: calc(var(--spacing-24) * 2 + var(--spacing-8)) var(--spacing-24) var(--spacing-24);
+  overflow-y: auto;
+}
+
+/* Header — Caption + H1, gap 4 */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  width: 100%;
+  white-space: nowrap;
+}
+
+.header__eyebrow {
+  font: var(--text-caption-medium);
+  color: var(--color-text-secondary);
+}
+
+.header__title {
+  font: var(--text-heading-h1);
+  color: var(--color-text-primary);
+}
+
+/* ProgressCard — padding 20, gap 12 */
+.progress-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+  width: 100%;
+  padding: var(--spacing-20);
+  background: var(--color-bg-brand);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-on-brand);
+  white-space: nowrap;
+}
+
+.progress-card__label {
+  font: var(--text-caption-medium);
+}
+
+.progress-card__value {
+  font: var(--text-heading-h2);
+}
+
+/* ProgressTrack: color/text/on-brand at 30% fill opacity */
+.progress-track {
+  display: flex;
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-text-on-brand) 30%, transparent);
+}
+
+/* ProgressFill: 189 / 302 px in Figma ≈ 5 of 8 tasks (62.5%) */
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-text-on-brand);
+}
+
+/* Section — gap 12 */
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+  width: 100%;
+}
+
+.section__title {
+  font: var(--text-heading-h2);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+/* SectionHeader — space between */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.section-header__link {
+  font: var(--text-body-strong);
+  color: var(--color-text-brand);
+  text-decoration: none;
+}
+
+/* TaskList — gap 12 */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+  width: 100%;
+  list-style: none;
+}
+
+.task-list > li {
+  width: 100%;
+}
+
+/* WeekStrip — space between */
+.week-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* Form — gap 16 */
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-16);
+  width: 100%;
+}
+
+/* Priority — gap 8 */
+.priority {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+  width: 100%;
+  border: 0;
+}
+
+.priority__label {
+  font: var(--text-caption-medium);
+  color: var(--color-text-secondary);
+}
+
+.priority-options {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+/* Spacer — Fill height */
+.spacer {
+  flex: 1;
+  width: 100%;
+}
+
+/* Actions — gap 12 */
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+  width: 100%;
+}
+
+/* TabBar — padding 8 / 24 / 28 / 24, top border.
+   Bottom padding 28 is not bound to a variable in Figma: 24 + 4. */
+.tab-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  width: 100%;
+  padding: var(--spacing-8) var(--spacing-24) calc(var(--spacing-24) + var(--spacing-4));
+  background: var(--color-bg-surface);
+  border-top: 1px solid var(--color-border-default);
+}
+
+/* Visually hidden helper for accessible labels */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,0 +1,74 @@
+/* StudyFlow v2 — design tokens
+   Generated from the Figma file's local variables. Names are each
+   variable's WEB code syntax. Semantic colors alias primitives as in Figma. */
+
+:root {
+  /* ── Collection: Primitives (mode: Value) ── */
+  --indigo-50: #eef0ff;
+  --indigo-100: #dfe3ff;
+  --indigo-500: #5b5bf0;
+  --indigo-600: #4a44d9;
+  --indigo-700: #3b35b0;
+
+  --gray-0: #ffffff;
+  --gray-50: #f6f7fb;
+  --gray-100: #eceef4;
+  --gray-200: #dde0ea;
+  --gray-500: #6b7185;
+  --gray-900: #151827;
+
+  --red-100: #fde7e7;
+  --red-600: #c93a3a;
+
+  --amber-100: #fff1d6;
+  --amber-700: #a0620a;
+
+  --green-100: #ddf5e6;
+  --green-700: #1f7a45;
+
+  /* ── Collection: Color (mode: Light) ── */
+  --color-bg-canvas: var(--gray-50);
+  --color-bg-surface: var(--gray-0);
+  --color-bg-subtle: var(--gray-100);
+  --color-bg-brand: var(--indigo-500);
+  --color-bg-brand-pressed: var(--indigo-700);
+  --color-bg-brand-subtle: var(--indigo-50);
+
+  --color-text-primary: var(--gray-900);
+  --color-text-secondary: var(--gray-500);
+  --color-text-on-brand: var(--gray-0);
+  --color-text-brand: var(--indigo-600);
+
+  --color-border-default: var(--gray-200);
+  --color-border-brand: var(--indigo-500);
+
+  --color-status-urgent-bg: var(--red-100);
+  --color-status-urgent-fg: var(--red-600);
+  --color-status-soon-bg: var(--amber-100);
+  --color-status-soon-fg: var(--amber-700);
+  --color-status-done-bg: var(--green-100);
+  --color-status-done-fg: var(--green-700);
+
+  /* ── Collection: Spacing & Radius (mode: Value) ── */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* ── Text styles (Figma local text styles, not variables) ──
+     Used as the `font` shorthand: font: var(--text-heading-h1); */
+  --font-family-base: "Inter", system-ui, -apple-system, sans-serif;
+
+  --text-heading-h1: 700 26px/32px var(--font-family-base);   /* Heading/H1 */
+  --text-heading-h2: 600 18px/24px var(--font-family-base);   /* Heading/H2 */
+  --text-body-strong: 600 15px/20px var(--font-family-base);  /* Body/Strong */
+  --text-body-regular: 400 14px/20px var(--font-family-base); /* Body/Regular */
+  --text-caption-medium: 500 12px/16px var(--font-family-base); /* Caption/Medium */
+}

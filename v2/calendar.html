@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar — StudyFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="screens.css">
+</head>
+<body class="page">
+  <div class="screen" data-node-id="3:86">
+    <main class="body">
+      <header class="header">
+        <p class="header__eyebrow">December 2026</p>
+        <h1 class="header__title">Calendar</h1>
+      </header>
+
+      <div class="week-strip" role="list" aria-label="Week">
+        <span class="day-pill day-pill--selected" role="listitem" aria-current="date">
+          <span class="day-pill__weekday">Mon</span>
+          <span class="day-pill__date">7</span>
+        </span>
+        <span class="day-pill" role="listitem">
+          <span class="day-pill__weekday">Tue</span>
+          <span class="day-pill__date">8</span>
+        </span>
+        <span class="day-pill" role="listitem">
+          <span class="day-pill__weekday">Wed</span>
+          <span class="day-pill__date">9</span>
+        </span>
+        <span class="day-pill" role="listitem">
+          <span class="day-pill__weekday">Thu</span>
+          <span class="day-pill__date">10</span>
+        </span>
+        <span class="day-pill" role="listitem">
+          <span class="day-pill__weekday">Fri</span>
+          <span class="day-pill__date">11</span>
+        </span>
+        <span class="day-pill" role="listitem">
+          <span class="day-pill__weekday">Sat</span>
+          <span class="day-pill__date">12</span>
+        </span>
+        <span class="day-pill" role="listitem">
+          <span class="day-pill__weekday">Sun</span>
+          <span class="day-pill__date">13</span>
+        </span>
+      </div>
+
+      <section class="section">
+        <h2 class="section__title">Monday, 7 Dec · 3 tasks</h2>
+
+        <ul class="task-list">
+          <li>
+            <article class="task-card">
+              <span class="checkbox" role="checkbox" aria-checked="false" aria-label="Mark as done"></span>
+              <div class="task-card__content">
+                <p class="task-card__title">Database lab report</p>
+                <p class="task-card__meta">Databases · 23:59</p>
+              </div>
+              <span class="tag tag--urgent">Due today</span>
+            </article>
+          </li>
+          <li>
+            <article class="task-card">
+              <span class="checkbox" role="checkbox" aria-checked="false" aria-label="Mark as done"></span>
+              <div class="task-card__content">
+                <p class="task-card__title">Read chapter 4</p>
+                <p class="task-card__meta">Software Engineering · 20:00</p>
+              </div>
+              <span class="tag tag--neutral">Tonight</span>
+            </article>
+          </li>
+          <li>
+            <article class="task-card task-card--done">
+              <span class="checkbox checkbox--checked" role="checkbox" aria-checked="true" aria-label="Done">✓</span>
+              <div class="task-card__content">
+                <p class="task-card__title">Figma MCP assignment</p>
+                <p class="task-card__meta">UI/UX Design · Done</p>
+              </div>
+              <span class="tag tag--done">Done</span>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <nav class="tab-bar" aria-label="Main">
+      <a class="tab-item" href="today.html">
+        <span class="tab-item__icon" aria-hidden="true"></span>
+        Today
+      </a>
+      <a class="tab-item tab-item--active" href="calendar.html" aria-current="page">
+        <span class="tab-item__icon" aria-hidden="true"></span>
+        Calendar
+      </a>
+      <span class="tab-item" aria-disabled="true">
+        <span class="tab-item__icon" aria-hidden="true"></span>
+        Profile
+      </span>
+    </nav>
+  </div>
+</body>
+</html>

@@ -1,0 +1,261 @@
+/* StudyFlow v2 — components
+   One block per Figma component (Components page). Variants are modifier classes.
+   Auto Layout → flexbox: itemSpacing → gap, padding → padding,
+   Fill → flex: 1 / width: 100%, Hug → auto. Only tokens from tokens.css. */
+
+/* ───────────── Button (2:14) ─────────────
+   Variant: Primary | Secondary | Ghost   ·   State: Default | Pressed */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12) var(--spacing-20);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-brand);
+  font: var(--text-body-strong);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button--primary {
+  background: var(--color-bg-brand);
+  color: var(--color-text-on-brand);
+}
+.button--primary:active,
+.button--primary.button--pressed {
+  background: var(--color-bg-brand-pressed);
+}
+
+.button--secondary {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-brand);
+  color: var(--color-text-brand);
+}
+.button--secondary:active,
+.button--secondary.button--pressed {
+  background: var(--color-bg-brand-subtle);
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--color-text-brand);
+}
+.button--ghost:active,
+.button--ghost.button--pressed {
+  background: var(--color-bg-subtle);
+}
+
+/* Fill-width instance (e.g. Actions on New task) */
+.button--block {
+  display: flex;
+  width: 100%;
+}
+
+/* ───────────── Tag (2:23) ─────────────
+   Status: Urgent | Soon | Done | Neutral */
+.tag {
+  display: inline-flex;
+  align-items: flex-start;
+  flex-shrink: 0;
+  padding: var(--spacing-4) var(--spacing-8);
+  border-radius: var(--radius-full);
+  font: var(--text-caption-medium);
+  white-space: nowrap;
+}
+
+.tag--urgent {
+  background: var(--color-status-urgent-bg);
+  color: var(--color-status-urgent-fg);
+}
+.tag--soon {
+  background: var(--color-status-soon-bg);
+  color: var(--color-status-soon-fg);
+}
+.tag--done {
+  background: var(--color-status-done-bg);
+  color: var(--color-status-done-fg);
+}
+.tag--neutral {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}
+
+/* ───────────── Checkbox (2:27) ─────────────
+   Checked: False | True. Fixed 22 × 22. */
+.checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface);
+  border: 2px solid var(--color-border-default);
+  color: var(--color-text-on-brand);
+  font: var(--text-caption-medium);
+}
+
+.checkbox--checked {
+  background: var(--color-bg-brand);
+  border: 0;
+}
+
+/* ───────────── TaskCard (2:43) ─────────────
+   State: Default | Done. Children: Checkbox, Content, Tag. */
+.task-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  width: 100%;
+  padding: var(--spacing-16);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.task-card__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  flex: 1;
+  min-width: 0;
+}
+
+.task-card__title {
+  width: 100%;
+  font: var(--text-body-strong);
+  color: var(--color-text-primary);
+}
+
+.task-card__meta {
+  width: 100%;
+  font: var(--text-body-regular);
+  color: var(--color-text-secondary);
+}
+
+.task-card--done .task-card__title,
+.task-card--done .task-card__meta {
+  color: var(--color-text-secondary);
+}
+
+/* ───────────── Input (2:52) ─────────────
+   State: Default | Focused. Children: label, Field. */
+.input {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+  width: 100%;
+}
+
+.input__label {
+  font: var(--text-caption-medium);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.input__field {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  padding: var(--spacing-12) var(--spacing-16);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.input__value {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: var(--text-body-regular);
+  color: var(--color-text-primary);
+}
+
+.input__value::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+
+.input--focused .input__field,
+.input:focus-within .input__field {
+  border: 2px solid var(--color-border-brand);
+}
+
+/* ───────────── DayPill (2:59) ─────────────
+   Selected: False | True. Fixed width 44, hug height. */
+.day-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-4);
+  flex-shrink: 0;
+  width: 44px;
+  padding: var(--spacing-8) var(--spacing-4);
+  background: var(--color-bg-surface);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.day-pill__weekday {
+  font: var(--text-caption-medium);
+  color: var(--color-text-secondary);
+}
+
+.day-pill__date {
+  font: var(--text-body-strong);
+  color: var(--color-text-primary);
+}
+
+.day-pill--selected {
+  background: var(--color-bg-brand);
+}
+
+.day-pill--selected .day-pill__weekday,
+.day-pill--selected .day-pill__date {
+  color: var(--color-text-on-brand);
+}
+
+/* ───────────── TabItem (2:66) ─────────────
+   Active: False | True. Fixed width 96, hug height. */
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-4);
+  flex-shrink: 0;
+  width: 96px;
+  padding: var(--spacing-8);
+  color: var(--color-text-secondary);
+  font: var(--text-caption-medium);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* Icon placeholder: 22 × 22, radius 6 in Figma (not bound to a variable;
+   expressed as half of radius/md). */
+.tab-item__icon {
+  width: 22px;
+  height: 22px;
+  border-radius: calc(var(--radius-md) / 2);
+  background: currentColor;
+}
+
+.tab-item--active {
+  color: var(--color-text-brand);
+}
+
+.tab-item[aria-disabled="true"] {
+  cursor: default;
+}

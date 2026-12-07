@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Today — StudyFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="screens.css">
+</head>
+<body class="page">
+  <div class="screen" data-node-id="3:2">
+    <main class="body">
+      <header class="header">
+        <p class="header__eyebrow">Monday, 7 December</p>
+        <h1 class="header__title">Good morning, Ivan</h1>
+      </header>
+
+      <section class="progress-card" aria-label="Weekly progress">
+        <p class="progress-card__label">This week</p>
+        <p class="progress-card__value">5 of 8 tasks done</p>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="5">
+          <div class="progress-fill" style="width: 62.5%"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section__title">Due soon</h2>
+          <span class="section-header__link">See all</span>
+        </div>
+
+        <ul class="task-list">
+          <li>
+            <article class="task-card">
+              <span class="checkbox" role="checkbox" aria-checked="false" aria-label="Mark as done"></span>
+              <div class="task-card__content">
+                <p class="task-card__title">Database lab report</p>
+                <p class="task-card__meta">Databases · Today, 23:59</p>
+              </div>
+              <span class="tag tag--urgent">Due today</span>
+            </article>
+          </li>
+          <li>
+            <article class="task-card">
+              <span class="checkbox" role="checkbox" aria-checked="false" aria-label="Mark as done"></span>
+              <div class="task-card__content">
+                <p class="task-card__title">UI/UX brief: research part</p>
+                <p class="task-card__meta">UI/UX Design · Wed, 18:00</p>
+              </div>
+              <span class="tag tag--soon">In 2 days</span>
+            </article>
+          </li>
+          <li>
+            <article class="task-card task-card--done">
+              <span class="checkbox checkbox--checked" role="checkbox" aria-checked="true" aria-label="Done">✓</span>
+              <div class="task-card__content">
+                <p class="task-card__title">Networks lab 6 (Packet Tracer)</p>
+                <p class="task-card__meta">Computer Networks · Done</p>
+              </div>
+              <span class="tag tag--done">Done</span>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <nav class="tab-bar" aria-label="Main">
+      <a class="tab-item tab-item--active" href="today.html" aria-current="page">
+        <span class="tab-item__icon" aria-hidden="true"></span>
+        Today
+      </a>
+      <a class="tab-item" href="calendar.html">
+        <span class="tab-item__icon" aria-hidden="true"></span>
+        Calendar
+      </a>
+      <span class="tab-item" aria-disabled="true">
+        <span class="tab-item__icon" aria-hidden="true"></span>
+        Profile
+      </span>
+    </nav>
+  </div>
+</body>
+</html>

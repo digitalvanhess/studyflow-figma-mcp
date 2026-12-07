@@ -1,0 +1,159 @@
+/* StudyFlow v1 — draft (Figma node 3:149).
+   The draft is an unstructured frame of absolutely-positioned layers,
+   so it is reproduced 1:1 with absolute coordinates and raw values. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #e2e4ec;
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Frame 1 — 390 × 844 */
+.frame {
+  position: relative;
+  width: 390px;
+  height: 844px;
+  overflow: hidden;
+  background: #f5f6fa;
+}
+
+@media (max-width: 390px) {
+  body {
+    display: block;
+  }
+  .frame {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
+
+.frame > *,
+.group > * {
+  position: absolute;
+}
+
+/* "Group" layers are display: contents in Figma's export, so children keep frame coordinates. */
+.group {
+  display: contents;
+}
+
+.text {
+  white-space: nowrap;
+}
+
+/* Text layers */
+.date        { left: 24px;  top: 56px;  font-size: 12px; font-weight: 500; color: #6b7186; }
+.greeting    { left: 24px;  top: 74px;  font-size: 25px; font-weight: 700; color: #141826; }
+.week-label  { left: 44px;  top: 150px; font-size: 12px; font-weight: 500; color: #ffffff; }
+.week-value  { left: 44px;  top: 170px; font-size: 18px; font-weight: 600; color: #ffffff; }
+.due-soon    { left: 24px;  top: 270px; font-size: 18px; font-weight: 600; color: #141826; }
+.see-all     { left: 318px; top: 272px; font-size: 15px; font-weight: 600; color: #4b45da; text-decoration: none; }
+
+/* Progress card */
+.card-bg     { left: 24px; top: 130px; width: 342px; height: 112px; background: #5c5cf0; border-radius: 15px; }
+.track       { left: 44px; top: 212px; width: 302px; height: 8px;   background: #8d8df5; border-radius: 4px; }
+.track-fill  { left: 44px; top: 212px; width: 189px; height: 8px;   background: #ffffff; border-radius: 4px; }
+
+/* Task rows */
+.row-bg {
+  left: 24px;
+  width: 342px;
+  height: 76px;
+  background: #ffffff;
+  border: 1px solid #dee1eb;
+  border-radius: 14px;
+}
+
+.ellipse {
+  left: 40px;
+  width: 22px;
+  height: 22px;
+}
+
+.ellipse img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.row-title { left: 74px; font-size: 15px; font-weight: 600; color: #141826; }
+.row-meta  { left: 74px; font-size: 14px; font-weight: 400; color: #6b7186; }
+.row-title--muted { color: #6b7186; }
+
+.pill-bg   { height: 22px; border-radius: 11px; }
+.pill-text { font-size: 12px; font-weight: 500; }
+
+.pill-bg--red    { background: #fde6e6; }
+.pill-bg--orange { background: #fff0d5; }
+.pill-bg--green  { background: #dcf4e5; }
+.pill-text--red    { color: #c83b3b; }
+.pill-text--orange { color: #9f610b; }
+.pill-text--green  { color: #1f7a45; }
+
+/* Row 1 (top 306) */
+.row-1 .row-bg     { top: 306px; }
+.row-1 .ellipse    { top: 333px; }
+.row-1 .row-title  { top: 323px; }
+.row-1 .row-meta   { top: 345px; }
+.row-1 .pill-bg    { top: 333px; left: 275.5px; width: 74.5px; }
+.row-1 .pill-text  { top: 336px; left: 283.5px; }
+
+/* Row 2 (top 394) */
+.row-2 .row-bg     { top: 394px; }
+.row-2 .ellipse    { top: 421px; }
+.row-2 .row-title  { top: 411px; }
+.row-2 .row-meta   { top: 433px; }
+.row-2 .pill-bg    { top: 421px; left: 275.5px; width: 74.5px; }
+.row-2 .pill-text  { top: 424px; left: 283.5px; }
+
+/* Row 3 (top 482) */
+.row-3 .row-bg     { top: 482px; }
+.row-3 .ellipse    { top: 509px; }
+.row-3 .row-title  { top: 499px; }
+.row-3 .row-meta   { top: 521px; }
+.row-3 .pill-bg    { top: 509px; left: 308px; width: 42px; }
+.row-3 .pill-text  { top: 512px; left: 316px; }
+
+/* Bottom bar */
+.bar-bg      { left: 0; top: 750px; width: 390px; height: 94px; background: #ffffff; }
+.bar-line    { left: 0; top: 750px; width: 390px; height: 1px;  background: #e2e4ec; }
+
+@media (max-width: 390px) {
+  .bar-bg,
+  .bar-line {
+    width: 100%;
+  }
+}
+
+.tab-icon    { top: 766px; width: 22px; height: 22px; border-radius: 6px; background: #b4b8c5; }
+.tab-label   { top: 794px; font-size: 12px; font-weight: 500; color: #6b7186; text-decoration: none; }
+
+.tab-icon--active  { background: #4b45da; }
+.tab-label--active { color: #4b45da; }
+
+.tab-icon--today      { left: 61px; }
+.tab-label--today     { left: 54px; }
+.tab-icon--calendar   { left: 184px; }
+.tab-label--calendar  { left: 169px; }
+.tab-icon--profile    { left: 307px; }
+.tab-label--profile   { left: 299.5px; }

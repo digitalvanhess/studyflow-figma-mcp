@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New task — StudyFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="screens.css">
+</head>
+<body class="page">
+  <div class="screen" data-node-id="3:53">
+    <main class="body">
+      <header class="header">
+        <p class="header__eyebrow">Add an assignment</p>
+        <h1 class="header__title">New task</h1>
+      </header>
+
+      <form class="form" action="today.html">
+        <label class="input input--focused">
+          <span class="input__label">Task name</span>
+          <span class="input__field">
+            <input class="input__value" type="text" name="name" value="Algorithms quiz prep">
+          </span>
+        </label>
+
+        <label class="input">
+          <span class="input__label">Course</span>
+          <span class="input__field">
+            <input class="input__value" type="text" name="course" placeholder="Algorithms">
+          </span>
+        </label>
+
+        <label class="input">
+          <span class="input__label">Due date</span>
+          <span class="input__field">
+            <input class="input__value" type="text" name="due" placeholder="Thu, 10 Dec · 18:00">
+          </span>
+        </label>
+
+        <div class="priority" role="group" aria-labelledby="priority-label">
+          <p class="priority__label" id="priority-label">Priority</p>
+          <div class="priority-options">
+            <span class="tag tag--urgent">High</span>
+            <span class="tag tag--soon">Medium</span>
+            <span class="tag tag--neutral">Low</span>
+          </div>
+        </div>
+      </form>
+
+      <div class="spacer" aria-hidden="true"></div>
+
+      <div class="actions">
+        <a class="button button--primary button--block" href="today.html">Save task</a>
+        <a class="button button--secondary button--block" href="today.html">Cancel</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
